@@ -33,7 +33,7 @@ export function AddInventoryDialog({ open, onOpenChange, onSuccess, userId }: Ad
 
     try {
       await createInventoryItem({
-        name,
+        productId: 1,
         quantity: parseInt(quantity, 10),
         userId,
       });

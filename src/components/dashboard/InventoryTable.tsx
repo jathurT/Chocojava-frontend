@@ -69,7 +69,7 @@ export function InventoryTable({
                 items.map((item) => (
                   <tr key={item.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
                     <td className="py-3 px-4 text-sm text-gray-600">#{item.id}</td>
-                    <td className="py-3 px-4 text-sm font-medium text-gray-900">{item.name}</td>
+                    <td className="py-3 px-4 text-sm font-medium text-gray-900">{item.product?.name || 'N/A'}</td>
                     <td className="py-3 px-4">
                       <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         item.quantity > 50
@@ -82,7 +82,7 @@ export function InventoryTable({
                       </span>
                     </td>
                     <td className="py-3 px-4 text-sm text-gray-600">
-                      {item.user?.username || 'N/A'}
+                      {item.user?.userName || 'N/A'}
                     </td>
                   </tr>
                 ))
@@ -109,7 +109,7 @@ export function InventoryTable({
             items.map((item) => (
               <div key={item.id} className="border border-gray-100 rounded-lg p-4 hover:bg-gray-50 transition-colors">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-sm font-medium text-gray-900">{item.name}</span>
+                  <span className="text-sm font-medium text-gray-900">{item.product?.name || 'N/A'}</span>
                   <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${
                     item.quantity > 50
                       ? 'bg-green-50 text-green-700'
@@ -122,7 +122,7 @@ export function InventoryTable({
                 </div>
                 <div className="flex items-center justify-between text-xs text-gray-500">
                   <span>ID: #{item.id}</span>
-                  <span>{item.user?.username || 'N/A'}</span>
+                  <span>{item.user?.userName || 'N/A'}</span>
                 </div>
               </div>
             ))
