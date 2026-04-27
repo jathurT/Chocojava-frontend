@@ -7,7 +7,7 @@ pipeline {
 
     environment {
         AWS_REGION     = 'ap-south-1'
-        AWS_ACCOUNT_ID = '123456789012'   // ← REPLACE with your real 12-digit AWS account ID
+        AWS_ACCOUNT_ID = '920373009006'
         ECR_REGISTRY   = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com"
         EKS_CLUSTER    = 'chocojava-eks'
         IMAGE_NAME     = 'chocojava/frontend'
