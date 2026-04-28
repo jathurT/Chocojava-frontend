@@ -36,6 +36,7 @@ const processQueue = (error: unknown, token: string | null = null) => {
 // Request interceptor
 api.interceptors.request.use(
   async (config) => {
+    // Skip auth header for auth endpoints (except userinfo)
     const isAuthEndpoint = config.url?.startsWith('/auth/') && !config.url?.includes('/userinfo');
     if (isAuthEndpoint) return config;
 
